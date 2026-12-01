@@ -2,7 +2,7 @@ local _, aObj = ...
 if not aObj:isAddonEnabled("TrueshotLodge") then return end
 local _G = _G
 
-aObj.addonsToSkin.TrueshotLodge = function(self) -- v 1.60.1.47
+aObj.addonsToSkin.TrueshotLodge = function(self) -- v 1.60.1.48
 
 	self:add2Table(self.createFrames, {func = function(fObj)
 		_G.RunNextFrame(function()
@@ -14,7 +14,7 @@ aObj.addonsToSkin.TrueshotLodge = function(self) -- v 1.60.1.47
 				end
 
 				-- find and identify frame objects
-				local --[[badgeFrame, ]]filterGrp, abilityList, details, controls, stable, petProfile
+				local --[[badgeFrame, ]]filterGrp, abilityList, details, controls, stable, petProfile--[[, homePage]]
 				local searchTopBar--[[, searchTopList]], searchTopBox, searchTopScrollBar
 				this.TabFrames = {}
 				local titleBtns, filterBtns, clearBtn
@@ -80,6 +80,10 @@ aObj.addonsToSkin.TrueshotLodge = function(self) -- v 1.60.1.47
 					and child:IsObjectType("Frame")
 					then
 						petProfile = child
+					-- elseif child:GetSourceLocation():find("tab-home.lua", 1, true)
+					-- and child:IsObjectType("Frame")
+					-- then
+					-- 	homePage = child
 					end
 				end
 
@@ -242,6 +246,9 @@ aObj.addonsToSkin.TrueshotLodge = function(self) -- v 1.60.1.47
 				    aObj:keepFontStrings(element)
 				end
 				_G.ScrollUtil.AddInitializedFrameCallback(self:getChild(left, 4), skinFacts, aObj, true)
+
+				-- Home Page
+				self:skinObject("slider", {obj=_G.TrueshotLodgeHomeScroll.ScrollBar})
 
 				self:Unhook(fObj, "OnShow")
 			end)
