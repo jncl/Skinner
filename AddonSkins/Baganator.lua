@@ -124,7 +124,6 @@ aObj.addonsToSkin.Baganator = function(self) -- v 838
 			end
 			if frame.ButtonsManager then
 				_G.Baganator.CallbackRegistry:RegisterCallback("SetButtonsShown", function(_, shown)
-					aObj:Debug("SetButtonsShown: [%s, %s]", shown)
 					for _, btn in _G.pairs(frame.ButtonsManager.cache) do
 						aObj:skinStdButton{obj=btn, schk=true, sechk=true}
 					end

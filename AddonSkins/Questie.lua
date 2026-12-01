@@ -72,7 +72,6 @@ if aObj:isAddonEnabled("Questie") then
 
 		if qMods.WaypointHover then
 			self:SecureHook(qMods.WaypointHover, "Set", function(_)
-				aObj:Debug("WaypointHover: [%s, %s]", _G.QuestieWaypointMinimapTooltip)
 				if _G.QuestieWaypointMinimapTooltip then
 					self:removeNineSlice(_G.QuestieWaypointMinimapTooltip.NineSlice)
 				    self:add2Table(self.ttList, "a", _G.QuestieWaypointMinimapTooltip)
