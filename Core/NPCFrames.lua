@@ -1247,6 +1247,11 @@ if aObj.isMorF then
 		self.initialized.TrainerUI = true
 
 		self:SecureHookScript(_G.ClassTrainerFrame, "OnShow", function(this)
+			if _G.InCombatLockdown() then
+			    self:add2Table(self.oocTab, {self.checkShown, {self, this}})
+			    return
+			end
+
 			_G.ClassTrainerStatusBarLeft:SetAlpha(0)
 			_G.ClassTrainerStatusBarRight:SetAlpha(0)
 			_G.ClassTrainerStatusBarMiddle:SetAlpha(0)
