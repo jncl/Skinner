@@ -207,11 +207,7 @@ if aObj.isMorC then
 
 		self:SecureHookScript(_G.AchievementFrame, "OnShow", function(this)
 			self:moveObject{obj=_G.AchievementFrameCloseButton, x=1, y=8}
-			if not aObj.isMnlnPTR then
-				self:skinObject("tabs", {obj=this, prefix=this:GetName(), fType=ftype, lod=self.isTT, ignoreHLTex=false, regions={7, 8, 9, 10}, offsets={x1=8, x2=-8, y2=-7}})
-			else
-				self:skinObject("tabs", {obj=this, prefix=this:GetName(), fType=ftype, lod=self.isTT, ignoreHLTex=false, regions={7, 8, 9, 10}, offsets={x1=8, x2=-4, y2=-7}})
-			end
+			self:skinObject("tabs", {obj=this, prefix=this:GetName(), fType=ftype, lod=self.isTT, ignoreHLTex=false, regions={7, 8, 9, 10}, offsets={x1=8, x2=-4, y2=-7}})
 			if self.isMnln then
 				self:skinObject("frame", {obj=this, fType=ftype, kfs=true, cb=true, y1=7, x2=0, y2=-1})
 			else
@@ -1549,14 +1545,12 @@ if aObj.isMorCorF then
 		self.initialized.Collections = true
 
 		self:SecureHookScript(_G.CollectionsJournal, "OnShow", function(this)
-			if not aObj.isMnlnPTR then
-				if self.isMorC then
-					self:skinObject("tabs", {obj=this, prefix=this:GetName(), fType=ftype, lod=self.isTT, selectedTab=this.selectedTab})
-				else
-					self:skinObject("sidetabs", {obj=this.TabContainer, tabs="Tabs", fType=ftype})
-				end
-			else
+			if self.isMnln then
 				self:skinObject("tabs", {obj=this.TabContainer, prefix=this:GetName(), fType=ftype, lod=self.isTT, selectedTab=this.selectedTab})
+			elseif self.isFrvr then
+				self:skinObject("sidetabs", {obj=this.TabContainer, tabs="Tabs", fType=ftype})
+			else
+				self:skinObject("tabs", {obj=this, prefix=this:GetName(), fType=ftype, lod=self.isTT, selectedTab=this.selectedTab})
 			end
 			self:skinObject("frame", {obj=this, fType=ftype, kfs=true, rns=true, cb=true, x2=self.Rtl and 3 or 1, y2=-2})
 
@@ -1788,8 +1782,10 @@ if aObj.isMorCorF then
 		self:SecureHookScript(_G.ToyBox, "OnShow", function(this)
 			if self.isFrvr then
 				self:removeInset(this.ProgressTracker)
-			elseif self.isMnlnPTR then
+				self:skinObject("statusbar", {obj=this.ProgressTracker, fi=0})
+			elseif self.isMnln then
 				this.ProgressTracker.border:SetTexture(nil)
+				self:skinObject("statusbar", {obj=this.ProgressTracker, fi=0})
 			else
 				self:removeRegions(this.progressBar, {2, 3})
 				self:skinObject("statusbar", {obj=this.progressBar, fi=0})
@@ -2016,11 +2012,7 @@ if aObj.isMorCorF then
 			self:checkShown(_G.WarbandSceneJournal)
 		end
 
-		if self.isClsc
-		and _G.C_AddOns.IsAddOnLoaded("MountsJournal")
-		then
-			self.callbacks:Fire("Collections_Skinned")
-		end
+		self.callbacks:Fire("Collections_Skinned")
 
 	end
 end

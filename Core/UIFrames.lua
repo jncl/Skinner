@@ -3209,12 +3209,8 @@ aObj.blizzFrames[ftype].Minimap = function(self)
 	if self.isMorF then
 		if self.isFrvr then
 			_G.MinimapCluster.ZoneTextButton:DisableDrawLayer("BACKGROUND")
-		elseif not self.isMnlnPTR then
-			aObj:removeNineSlice(_G.MinimapCluster.BorderTop)
 		end
 		if self.isMnln then
-			self:skinObject("button", {obj=_G.MinimapCluster.ZoneTextButton, fType=ftype, ofs=6, x1=-5, x2=37})
-		elseif aObj.isMnlnPTR then
 			self:skinObject("button", {obj=_G.MinimapCluster.ZoneTextButton, fType=ftype})
 		else
 			self:skinObject("button", {obj=_G.MinimapCluster.ZoneTextButton, fType=ftype, ofs=0})
@@ -5750,7 +5746,7 @@ if aObj.isMorF then
 					self:skinObject("ddbutton", {obj=oFrame, fType=ftype})
 				-- Tracking Options Button (Forever)
 				elseif oFrame.buttonContext == "ButtonContext_WorldMapTrackingButton" then
-					if not aObj.isMnlnPTR then
+					if not aObj.isMnln then
 						self:addButtonBorder{obj=oFrame, fType=ftype, ofs=0, y1=2, y2=4, relTo=oFrame.Icon, clr="gold"}
 					else
 						oFrame.Border:SetTexture(nil)
