@@ -1,3 +1,14 @@
+beta12.71139.2
+Jncl:
+	Updated ToDo*.txt files
+	Updated Change_History.txt
+	Bugfix for Ace3 skin
+	Updated TrueshotLodge skin to identify Details frame more accurately
+	Updated Baganator skin, skin ButtonsManager buttons on "SetButtonsShown" event instead of using a timer
+	Updated Questie to skin WaypointMinimap Tooltip
+	Forever Professions skin changes
+	Updated Auctionator skin
+
 beta12.71139.1
 Jncl:
 	Updated ToDo*.txt files
