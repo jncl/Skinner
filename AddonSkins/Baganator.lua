@@ -332,7 +332,7 @@ aObj.addonsToSkin.Baganator = function(self) -- v 838
 			end
 		end},
 		cpFrame = { name = "Baganator_CurrencyPanelFrame", func = function(this, _)
-			aObj:skinObject("scrollbar", {obj=aObj:getChild(this, 10)})
+			aObj:skinObject("scrollbar", {obj=aObj:getLastChild(this)})
 			skinFrame(this)
 		end},
 	}
