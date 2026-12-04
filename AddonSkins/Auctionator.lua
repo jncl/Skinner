@@ -2,7 +2,7 @@ local _, aObj = ...
 if not aObj:isAddonEnabled("Auctionator") then return end
 local _G = _G
 
-aObj.addonsToSkin.Auctionator = function(self) -- v 354
+aObj.addonsToSkin.Auctionator = function(self) -- v 358
 
 	local function skinAuctionatorFrames()
 		if not _G.AuctionatorSellingFrame then
@@ -525,7 +525,6 @@ aObj.addonsToSkin.Auctionator = function(self) -- v 354
 			this:DisableDrawLayer("BACKGROUND")
 			aObj:skinObject("editbox", {obj=this.ContributeLink.InputBox})
 			aObj:skinObject("editbox", {obj=this.DiscordLink.InputBox})
-			aObj:skinObject("editbox", {obj=this.BugReportLink.InputBox})
 			if aObj.modBtns then
 				aObj:skinStdButton{obj=this.ScanButton}
 				aObj:skinStdButton{obj=this.OptionsButton}
